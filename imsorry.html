@@ -1,0 +1,206 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>I'm Sorry</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(to bottom, #0f0f12, #1a1a1f);
+      color: #eaeaea;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 700px;
+      padding: 40px 24px;
+      text-align: center;
+      animation: fadeIn 1.5s ease;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      opacity: 0.9;
+      margin-bottom: 30px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 1s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    button {
+      background: transparent;
+      border: 1px solid #eaeaea;
+      color: #eaeaea;
+      padding: 12px 28px;
+      font-size: 1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin: 8px;
+    }
+
+    button:hover {
+      background: #eaeaea;
+      color: #0f0f12;
+    }
+
+    video {
+      width: 100%;
+      border-radius: 14px;
+      margin-top: 20px;
+      background: black;
+    }
+
+    .big {
+      font-size: 6rem;
+      margin-top: 30px;
+      animation: fadeIn 1.2s ease;
+    }
+
+    .footer {
+      margin-top: 60px;
+      font-size: 0.85rem;
+      opacity: 0.6;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- SECTION 1 -->
+  <div class="section active">
+    <h1>I'm Sorry Baby</h1>
+    <p>
+      I hurt the person I love most, I hurt the person that I care about most, and I want to sincerely apologize for my actions.
+    </p>
+    <button onclick="nextSection()">Please read</button>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section">
+    <h1>What I Did</h1>
+    <p>
+      I said a lot of disrespectful and hurtful things to you, and I want to take full responsibility for my words and actions.
+    </p>
+    <button onclick="nextSection()">Continue</button>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section">
+    <h1>I Understand what you feel</h1>
+    <p>
+      Being disrespected and hurt by someone you love is probably one of the worst feelings in the world, and I completely understand if you are feeling angry, sad, or betrayed right now.
+    </p>
+    <button onclick="nextSection()">Continue</button>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section">
+    <h1>My Promise</h1>
+    <p>
+      I'm not perfect by any means, but I promise to work on myself and be a better partner to you moving forward. I will do everything that I can to regain your trust and show you how much I care about you.
+    </p>
+    <button onclick="nextSection()">Final words</button>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="section">
+    <h1>No Pressure</h1>
+    <p>
+      I understand that forgiveness takes time, and I want you to know that there is no pressure for you to forgive me right away. Take all the time that you need, and know that I will be here when you are ready.
+    </p>
+    <button onclick="nextSection()">One last thing</button>
+    <div class="footer">Made with honesty and regret.</div>
+  </div>
+
+  <!-- SECTION 6 : VIDEO -->
+  <div class="section">
+    <h1>Play me</h1>
+
+    <video
+      id="apologyVideo"
+      controls
+      playsinline
+      preload="auto"
+    >
+      <source src="apology.mp4.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+
+    <!-- SKIP BUTTON -->
+    <button onclick="nextSection()">
+      If the video don't play press this to skip.
+    </button>
+  </div>
+
+  <!-- SECTION 7 : QUESTION -->
+  <div class="section">
+    <h1>Will you forgive me?</h1>
+    <button onclick="yes()">Yes</button>
+    <button onclick="no()">No</button>
+    <div id="response"></div>
+  </div>
+
+</div>
+
+<script>
+  let current = 0;
+  const sections = document.querySelectorAll('.section');
+
+  function nextSection() {
+    sections[current].classList.remove('active');
+    current++;
+
+    if (current < sections.length) {
+      sections[current].classList.add('active');
+    }
+  }
+
+  const video = document.getElementById("apologyVideo");
+  if (video) {
+    video.addEventListener("ended", () => {
+      nextSection();
+    });
+  }
+
+  function yes() {
+    document.getElementById("response").innerHTML = '<div class="big">💐</div>';
+  }
+
+  function no() {
+    document.getElementById("response").innerHTML = '<div class="big">💔</div>';
+  }
+</script>
+
+</body>
+</html>
